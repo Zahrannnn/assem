@@ -1,0 +1,134 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, Consolas, monospace;
+  --font-serif: 'Fraunces', Georgia, serif;
+
+  --color-ink: oklch(15% 0.025 264);
+  --color-ink-raised: oklch(19% 0.025 264);
+  --color-ink-hover: oklch(23% 0.026 264);
+  --color-rule: oklch(30% 0.02 264);
+  --color-rule-strong: oklch(38% 0.022 264);
+
+  --color-paper: oklch(93% 0.004 60);
+  --color-paper-dim: oklch(64% 0.008 60);
+  --color-paper-faint: oklch(46% 0.008 60);
+
+  --color-coral: oklch(68% 0.15 25);
+}
+
+:root {
+  color-scheme: dark;
+  font-family: var(--font-body);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-weight: 400;
+  background-image:
+    linear-gradient(oklch(30% 0.02 264 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(30% 0.02 264 / 0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  background-attachment: fixed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::selection {
+  background: oklch(68% 0.15 25 / 0.28);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-rule-strong);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-paper-faint);
+}
+
+@media (pointer: fine) {
+  * {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    cursor: auto !important;
+  }
+}
+
+@keyframes draw-stroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+.reveal-name {
+  animation: reveal-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-name {
+    animation: none;
+  }
+}
